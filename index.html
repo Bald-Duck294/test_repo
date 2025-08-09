@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NovaClean — Modern Cleaning Services</title>
+  <meta name="description" content="NovaClean — Professional cleaning services for homes & businesses. Fast bookings, transparent pricing, and eco-friendly supplies." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 12px;
+      --max-width:1100px;
+      --ff-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:var(--ff-sans);
+      background: linear-gradient(180deg,#071127 0%, #071827 45%, #071a1f 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    /* NAV */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#021022;box-shadow:0 6px 18px rgba(6,182,212,0.08);
+    }
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px}
+    .cta{background:linear-gradient(90deg,var(--accent),#8b5cf6);padding:10px 14px;border-radius:10px;color:#021022;font-weight:600;text-decoration:none}
+
+    /* HERO */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:18px;box-shadow:0 12px 40px rgba(2,6,23,0.6);backdrop-filter: blur(6px);
+    }
+    .kicker{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--accent);margin-bottom:12px}
+    h1{font-size:34px;margin:6px 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .features-grid{display:flex;gap:12px;flex-wrap:wrap}
+    .feat{background:var(--glass-2);padding:12px;border-radius:10px;min-width:130px}
+    .feat h4{margin:0 0 6px;font-size:15px}
+    .feat p{margin:0;color:var(--muted);font-size:13px}
+
+    .hero-side{
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .stats{display:flex;gap:10px}
+    .stat{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:12px;flex:1;text-align:center}
+    .stat h3{margin:0;font-size:18px}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+    .service{background:var(--card);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+    .service h3{margin:0 0 8px}
+
+    /* PRICING */
+    .pricing{display:flex;gap:16px;margin-bottom:36px}
+    .plan{flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px}
+    .price{font-size:28px;font-weight:700;margin:6px 0}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    /* TESTIMONIALS */
+    .testimonials{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:36px}
+    .testimonial{background:var(--glass);padding:16px;border-radius:12px}
+
+    /* CONTACT */
+    .contact{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:18px;border-radius:14px}
+    form{flex:1;display:grid;gap:10px}
+    input[type="text"], input[type="email"], textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
+    textarea{min-height:120px}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .services{grid-template-columns:1fr}
+      .testimonials{grid-template-columns:1fr}
+      .pricing{flex-direction:column}
+      header{flex-direction:column;align-items:flex-start}
+    }
+
+    /* tiny polish */
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px}
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">NC</div>
+        <div>
+          <div style="font-weight:700">NovaClean</div>
+          <div style="font-size:12px;color:var(--muted)">smart • speedy • sustainable</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="cta">Book Now</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <span class="kicker">Trusted by 12k+ homes</span>
+          <h1>Cleaning solutions that fit your life — fast bookings, trusted pros.</h1>
+          <p class="lead">We combine trained professionals and eco-friendly supplies to deliver spotless results. Schedule one-time cleaning or recurring plans with transparent pricing.</p>
+
+          <div style="display:flex;gap:12px;margin-bottom:16px">
+            <a class="btn" href="#pricing" style="background:var(--accent);color:#021022">See Plans</a>
+            <a class="btn" href="#contact" style="border:1px solid rgba(255,255,255,0.06);background:transparent">Get a Quote</a>
+          </div>
+
+          <div class="features-grid">
+            <div class="feat">
+              <h4>Same-day booking</h4>
+              <p>Book a cleaner in minutes and get confirmed slots today.</p>
+            </div>
+            <div class="feat">
+              <h4>Eco supplies</h4>
+              <p>Safe, biodegradable cleaning products — good for families & pets.</p>
+            </div>
+            <div class="feat">
+              <h4>Insured pros</h4>
+              <p>All technicians are background-checked and fully insured.</p>
+            </div>
+          </div>
+
+          <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+          <div style="display:flex;gap:14px;align-items:center;justify-content:space-between">
+            <div style="display:flex;gap:16px;align-items:center">
+              <img src="https://via.placeholder.com/64" alt="cleaner" style="width:64px;height:64px;border-radius:10px;object-fit:cover"/>
+              <div>
+                <div style="font-weight:700">Quick Deep Clean</div>
+                <div class="muted" style="font-size:13px">2 hours • 2 cleaners</div>
+              </div>
+            </div>
+
+            <div class="muted">Starting from <strong style="color:var(--accent)">₹699</strong></div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="stats">
+            <div class="stat">
+              <h3>4.9 ⭐</h3>
+              <p class="muted">Customer rating</p>
+            </div>
+            <div class="stat">
+              <h3>12k+</h3>
+              <p class="muted">Bookings</p>
+            </div>
+          </div>
+
+          <div class="stat" style="padding:14px;border-radius:12px;">
+            <div style="font-weight:700">Need a tailored plan?</div>
+            <div class="muted" style="font-size:13px;margin-top:6px">Upgrade to weekly or monthly cleans and save up to 20%.</div>
+            <a class="btn" href="#contact" style="margin-top:10px;background:linear-gradient(90deg,var(--accent),#8b5cf6);color:#021022;display:inline-block">Contact Sales</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="services">
+        <h2 style="margin-top:8px">Our Services</h2>
+        <p class="muted">From regular housekeeping to full move-out cleans — choose what fits you.</p>
+
+        <div class="services" style="margin-top:12px">
+          <div class="service">
+            <h3>Home Cleaning</h3>
+            <p class="muted">Routine and deep cleans for apartments, condos, and houses.</p>
+            <ul class="muted" style="margin-top:12px">
+              <li>Dust & mop</li>
+              <li>Kitchen & bathroom sanitization</li>
+              <li>Windows & fixtures</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <h3>Office & Commercial</h3>
+            <p class="muted">Flexible schedules to keep your workspace healthy.</p>
+            <ul class="muted" style="margin-top:12px">
+              <li>Desks & common areas</li>
+              <li>Restroom sanitation</li>
+              <li>Trash & recycling</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <h3>Move-in / Move-out</h3>
+            <p class="muted">One-off intensive cleans to reset a property for new occupants.</p>
+            <ul class="muted" style="margin-top:12px">
+              <li>Carpet treatment</li>
+              <li>Deep scrubbing</li>
+              <li>Stain removal</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>Pricing</h2>
+        <p class="muted">Simple pricing without hidden fees — pay per service or subscribe.</p>
+
+        <div class="pricing" style="margin-top:12px">
+          <div class="plan">
+            <h3>Starter</h3>
+            <div class="price">₹699</div>
+            <p class="muted">Perfect for one-off cleans and quick touch-ups.</p>
+            <ul class="muted">
+              <li>1 cleaner</li>
+              <li>Up to 2 hours</li>
+              <li>Standard supplies included</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn" href="#contact" style="background:var(--accent);color:#021022">Book Starter</a></div>
+          </div>
+
+          <div class="plan" style="border:2px solid rgba(139,92,246,0.12);">
+            <h3>Pro</h3>
+            <div class="price">₹1,299</div>
+            <p class="muted">Best for families and larger homes.</p>
+            <ul class="muted">
+              <li>2 cleaners</li>
+              <li>Up to 3 hours</li>
+              <li>Deep-clean tools</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn" href="#contact" style="background:#0b1220;border:1px solid var(--accent);color:var(--accent)">Choose Pro</a></div>
+          </div>
+
+          <div class="plan">
+            <h3>Recurring</h3>
+            <div class="price">From ₹549 / visit</div>
+            <p class="muted">Weekly or monthly plans — flexible and discounted.</p>
+            <ul class="muted">
+              <li>Recurring scheduling</li>
+              <li>Priority slots</li>
+              <li>Auto-pay option</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn" href="#contact" style="background:linear-gradient(90deg,var(--accent),#8b5cf6);color:#021022">Get Recurring</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials">
+        <h2>What customers say</h2>
+        <div class="testimonials" style="margin-top:12px">
+          <div class="testimonial">
+            <p>"The team was punctual and left our place sparkling. Highly recommend for deep cleans!"</p>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+              <img src="https://via.placeholder.com/48" alt="avatar" style="width:48px;height:48px;border-radius:8px;object-fit:cover">
+              <div>
+                <div style="font-weight:700">Priya S.</div>
+                <div class="muted">Bengaluru</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial">
+            <p>"Excellent customer service and transparent pricing. Our office smells fresh every week!"</p>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+              <img src="https://via.placeholder.com/48" alt="avatar" style="width:48px;height:48px;border-radius:8px;object-fit:cover">
+              <div>
+                <div style="font-weight:700">Rahul M.</div>
+                <div class="muted">Pune</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact / Book Now</h2>
+        <p class="muted">Send us a message or request a callback. We'll respond within one business day.</p>
+
+        <div class="contact" style="margin-top:12px">
+          <form id="contactForm" onsubmit="return false;">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Email address" required />
+            <input type="text" id="phone" placeholder="Phone number" />
+            <select id="service">
+              <option>Home Cleaning - Starter</option>
+              <option>Home Cleaning - Pro</option>
+              <option>Office Cleaning</option>
+              <option>Move-in / Move-out</option>
+            </select>
+            <textarea id="message" placeholder="Tell us about your cleaning needs (optional)"></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <label style="display:flex;gap:8px;align-items:center"><input id="subscribe" type="checkbox"/> Get email offers</label>
+              <button id="submitBtn" class="btn" style="margin-left:auto;background:var(--accent);color:#021022" onclick="submitForm()">Send request</button>
+            </div>
+          </form>
+
+          <div style="width:320px;display:flex;flex-direction:column;gap:12px">
+            <div style="background:var(--glass);padding:12px;border-radius:10px">
+              <div style="font-weight:700">Office hours</div>
+              <div class="muted">Mon - Sat: 9:00 AM - 7:00 PM</div>
+            </div>
+
+            <div style="background:var(--glass);padding:12px;border-radius:10px">
+              <div style="font-weight:700">Location</div>
+              <div class="muted">Nagpur, Maharashtra</div>
+            </div>
+
+            <div style="background:var(--glass);padding:12px;border-radius:10px">
+              <div style="font-weight:700">Phone</div>
+              <div class="muted">+91 98765 43210</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2025 NovaClean • Built with care</div>
+        <div class="muted">Privacy • Terms</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function submitForm(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email){
+        alert('Please fill name and email');
+        return;
+      }
+
+      // Mock send
+      document.getElementById('submitBtn').innerText = 'Sending...';
+      setTimeout(()=>{
+        document.getElementById('submitBtn').innerText = 'Send request';
+        alert('Thanks, ' + name + '! Your request has been sent. We will contact you shortly.');
+        document.getElementById('contactForm').reset();
+      },900);
+    }
+  </script>
+</body>
+</html>
